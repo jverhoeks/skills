@@ -3,11 +3,13 @@
 #
 # Usage:
 #   . src/repeat.sh
-#   repeat "ab" 3   # -> ababab
+#   str_repeat "ab" 3   # -> ababab
+# (named str_repeat, not `repeat`, because `repeat` is a reserved word in zsh and
+#  would break sourcing this file into an interactive zsh shell.)
 
 set -u
 
-repeat() {
+str_repeat() {
     str="$1"
     n="$2"
     out=""
@@ -23,15 +25,15 @@ repeat() {
 main() {
     fail=0
 
-    result=$(repeat "ab" 3)
+    result=$(str_repeat "ab" 3)
     if [ "$result" != "ababab" ]; then
-        echo "FAIL: repeat('ab', 3) = '$result', expected 'ababab'" >&2
+        echo "FAIL: str_repeat('ab', 3) = '$result', expected 'ababab'" >&2
         fail=1
     fi
 
-    result=$(repeat "x" 0)
+    result=$(str_repeat "x" 0)
     if [ "$result" != "" ]; then
-        echo "FAIL: repeat('x', 0) = '$result', expected ''" >&2
+        echo "FAIL: str_repeat('x', 0) = '$result', expected ''" >&2
         fail=1
     fi
 
