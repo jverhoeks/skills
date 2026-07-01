@@ -1,0 +1,11 @@
+{
+  "name": "dispatch-marketplace",
+  "owner": { "name": "Jacob Verhoeks" },
+  "plugins": [
+    {
+      "name": "dispatch",
+      "source": "./plugins/dispatch",
+      "description": "Multi-agent task-routing framework: dispatch skill + 5 specialized subagents + transcript-backup and session-age hooks."
+    }
+  ]
+}

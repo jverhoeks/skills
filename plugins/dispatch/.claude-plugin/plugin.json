@@ -1,0 +1,6 @@
+{
+  "name": "dispatch",
+  "description": "Multi-agent task-routing: a dispatch skill classifies each request and delegates to five specialized subagents (security-auditor, build-worker, audit-worker, feature-architect, ticket-solver), plus transcript-backup and session-age hooks.",
+  "version": "0.1.0",
+  "author": { "name": "Jacob Verhoeks" }
+}

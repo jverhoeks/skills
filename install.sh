@@ -9,7 +9,7 @@
 set -euo pipefail
 
 SELF_DIR="$(cd "$(dirname "$0")" && pwd -P)"
-SRC="$SELF_DIR/.claude"
+SRC="$SELF_DIR/plugins/dispatch"   # canonical component source (also the plugin payload)
 
 die()  { printf 'install: error: %s\n' "$*" >&2; exit 1; }
 info() { printf 'install: %s\n' "$*"; }
@@ -72,7 +72,11 @@ else
   TARGET="$PROJECT_ROOT/.claude"
 fi
 
-# SAFETY: never install onto our own source .claude (would clobber the framework source).
+# SAFETY: refuse to install into the framework's own repo or its plugin source dir
+# (would clobber/loop the source we're installing from).
+if [ -n "$PROJECT_ROOT" ] && [ "$(canon "$PROJECT_ROOT")" = "$(canon "$SELF_DIR")" ]; then
+  die "refusing to install into the framework's own repository ($SELF_DIR)"
+fi
 if [ "$(canon "$TARGET")" = "$(canon "$SRC")" ]; then
   die "refusing to install into the framework's own source directory ($SRC)"
 fi

@@ -19,12 +19,14 @@ That's the whole idea: **the orchestrator routes; the workers do.**
 
 | Component | Path | Role |
 |-----------|------|------|
-| **dispatch skill** | `.claude/skills/dispatch/SKILL.md` | Classifies each request and delegates to the right subagent |
-| **5 subagents** | `.claude/agents/*.md` | The workers (see table below) |
-| **PreCompact hook** | `.claude/hooks/precompact-backup.sh` | Backs up the transcript before compaction (gzip, count + size caps, path-sanitized) |
-| **SessionStart hook** | `.claude/hooks/session-age-check.sh` | Warns once a session passes 150 turns |
-| **settings.json** | `.claude/settings.json` | Wires the hooks + sets `CLAUDE_CODE_SUBAGENT_MODEL` |
-| **CLAUDE.md** | `CLAUDE.md` | The routing reference the main session follows |
+| **dispatch skill** | `plugins/dispatch/skills/dispatch/SKILL.md` | Classifies each request and delegates to the right subagent |
+| **5 subagents** | `plugins/dispatch/agents/*.md` | The workers (see table below) |
+| **PreCompact hook** | `plugins/dispatch/hooks/precompact-backup.sh` | Backs up the transcript before compaction (gzip, count + size caps, path-sanitized) |
+| **SessionStart hook** | `plugins/dispatch/hooks/session-age-check.sh` | Warns once a session passes 150 turns |
+| **plugin hooks wiring** | `plugins/dispatch/hooks/hooks.json` | Declares both hooks for the plugin (via `${CLAUDE_PLUGIN_ROOT}`) |
+| **plugin manifest** | `plugins/dispatch/.claude-plugin/plugin.json` | Plugin metadata |
+| **marketplace** | `.claude-plugin/marketplace.json` | Lists the plugin for marketplace install |
+| **CLAUDE.md** | `CLAUDE.md` | Routing reference (installed into projects by `--local`) |
 
 ### The five subagents
 
@@ -39,6 +41,19 @@ That's the whole idea: **the orchestrator routes; the workers do.**
 Routing precedence: **security → independent build → audit → architecture → ticket-solver**.
 
 ## Install
+
+### As a plugin (marketplace) — recommended
+
+Enabling the plugin registers the agents, skill, and hooks automatically — no file copying, no `settings.json` edits:
+
+```
+/plugin marketplace add <your-org>/<this-repo>
+/plugin install dispatch@dispatch-marketplace
+```
+
+Then restart (or start a new session). The plugin ships its hooks via `hooks/hooks.json` (referenced with `${CLAUDE_PLUGIN_ROOT}`), so they activate on enable. Plugins can't set env vars, but that's a non-issue here — every agent pins its own `model:` in frontmatter, so the old `CLAUDE_CODE_SUBAGENT_MODEL` fallback isn't needed.
+
+### With install.sh (manual / offline / vendoring)
 
 ```bash
 # Global — installs into ${CLAUDE_CONFIG_DIR:-$HOME/.claude}
