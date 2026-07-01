@@ -47,7 +47,7 @@ Routing precedence: **security → independent build → audit → architecture 
 Enabling the plugin registers the agents, skill, and hooks automatically — no file copying, no `settings.json` edits:
 
 ```
-/plugin marketplace add <your-org>/<this-repo>
+/plugin marketplace add jverhoeks/skills
 /plugin install dispatch@dispatch-marketplace
 ```
 
