@@ -1,0 +1,27 @@
+{
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "inherit"
+  },
+  "hooks": {
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/precompact-backup.sh\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/session-age-check.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
