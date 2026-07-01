@@ -55,4 +55,6 @@ else
         *.sh) _run_main=1 ;;
     esac
 fi
-[ "$_run_main" -eq 1 ] && main
+if [ "$_run_main" -eq 1 ]; then
+    main
+fi
