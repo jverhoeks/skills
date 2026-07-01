@@ -1,0 +1,5 @@
+# Claude Code per-subagent worktree isolation scratch dirs (ephemeral)
+.claude/worktrees/
+
+# Local transcript backups written by the PreCompact hook (never commit transcripts)
+.claude/backups/
