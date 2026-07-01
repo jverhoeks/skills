@@ -14,6 +14,21 @@ SRC="$SELF_DIR/.claude"
 die()  { printf 'install: error: %s\n' "$*" >&2; exit 1; }
 info() { printf 'install: %s\n' "$*"; }
 
+STAMP="$(date +%Y%m%d-%H%M%S 2>/dev/null || echo backup)"
+# Non-destructive copy: skip if identical, back up before replacing if different.
+safe_install() {
+  local s="$1" d="$2"
+  if [ ! -e "$d" ]; then
+    cp "$s" "$d"; info "added ${d}"
+  elif cmp -s "$s" "$d"; then
+    : # identical — leave it alone
+  else
+    cp "$d" "$d.bak.$STAMP"
+    cp "$s" "$d"
+    info "updated ${d} (previous version saved as $(basename "$d").bak.$STAMP)"
+  fi
+}
+
 usage() {
   cat <<'EOF'
 install.sh — install the dispatch multi-agent framework into a Claude Code config dir.
@@ -64,11 +79,11 @@ fi
 
 info "installing framework -> $TARGET"
 mkdir -p "$TARGET/agents" "$TARGET/skills/dispatch" "$TARGET/hooks"
-cp "$SRC"/agents/*.md "$TARGET/agents/"
-cp "$SRC"/skills/dispatch/SKILL.md "$TARGET/skills/dispatch/"
-cp "$SRC"/hooks/*.sh "$TARGET/hooks/"
+for f in "$SRC"/agents/*.md;      do safe_install "$f" "$TARGET/agents/$(basename "$f")"; done
+safe_install "$SRC/skills/dispatch/SKILL.md" "$TARGET/skills/dispatch/SKILL.md"
+for f in "$SRC"/hooks/*.sh;       do safe_install "$f" "$TARGET/hooks/$(basename "$f")"; done
 chmod +x "$TARGET"/hooks/*.sh
-info "copied 5 agents, dispatch skill, 2 hooks"
+info "installed agents, dispatch skill, hooks (unchanged files skipped; differing ones backed up)"
 
 # Hook command paths differ by scope: absolute for global, project-relative for local.
 if [ "$MODE" = global ]; then

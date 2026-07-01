@@ -50,9 +50,10 @@ Routing precedence: **security → independent build → audit → architecture 
 ./install.sh --help
 ```
 
-The installer:
-- copies the agents, dispatch skill, and both hooks (made executable);
+The installer is **non-destructive**:
+- component files (agents, dispatch skill, hooks) are skipped if identical, and an existing file that *differs* is backed up to `<file>.bak.<timestamp>` before the new version is written — nothing is silently lost;
 - **merges** the hooks + env into any existing `settings.json` (never clobbers your keys — needs `jq` to merge; falls back to printing the snippet);
+- never overwrites an existing `CLAUDE.md`;
 - rewrites hook paths per scope (absolute for `--global`, `$CLAUDE_PROJECT_DIR`-relative for `--local`);
 - **refuses to install into its own source directory** (so you can't accidentally overwrite the framework with itself).
 
