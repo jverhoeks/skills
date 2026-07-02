@@ -2,7 +2,7 @@
 name: feature-architect
 description: Architecture and design decisions, tradeoff analysis, brainstorming. Single-threaded — do not parallelize.
 tools: Read, Grep, Glob, Bash
-model: claude-opus-4-8
+model: claude-fable-5
 effort: xhigh
 maxTurns: 60
 ---
